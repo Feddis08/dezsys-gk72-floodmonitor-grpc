@@ -1,0 +1,29 @@
+$ .venv-client/bin/python client/flood_client.py --target localhost:19090 stations
+ID | Name | River | Location | Thresholds | Active
+ST-001 | Wien Reichsbrücke | river=Donau | lat=48.228 lon=16.413 | normal=250 cm warning=350 cm critical=450 cm | active=true
+ST-002 | Linz | river=Donau | lat=48.310 lon=14.286 | normal=220 cm warning=320 cm critical=420 cm | active=true
+ST-003 | Salzburg | river=Salzach | lat=47.802 lon=13.044 | normal=150 cm warning=250 cm critical=350 cm | active=true
+[exit 0]
+$ .venv-client/bin/python client/flood_client.py --target localhost:19090 stations --river donau --is-active true
+ID | Name | River | Location | Thresholds | Active
+ST-001 | Wien Reichsbrücke | river=Donau | lat=48.228 lon=16.413 | normal=250 cm warning=350 cm critical=450 cm | active=true
+ST-002 | Linz | river=Donau | lat=48.310 lon=14.286 | normal=220 cm warning=320 cm critical=420 cm | active=true
+[exit 0]
+$ .venv-client/bin/python client/flood_client.py --target localhost:19090 stations --name-contains linz
+ID | Name | River | Location | Thresholds | Active
+ST-002 | Linz | river=Donau | lat=48.310 lon=14.286 | normal=220 cm warning=320 cm critical=420 cm | active=true
+[exit 0]
+$ .venv-client/bin/python client/flood_client.py --target localhost:19090 station ST-001
+ST-001 | Wien Reichsbrücke | river=Donau | lat=48.228 lon=16.413 | normal=250 cm warning=350 cm critical=450 cm | active=true
+[exit 0]
+$ .venv-client/bin/python client/flood_client.py --target localhost:19090 latest ST-001
+Station:       ST-001
+Timestamp:     2026-12-15T06:37:58.141819817Z
+Water level:   260.8 cm
+Discharge:     573.8 m3/s
+Precipitation: 5.5 mm/h
+Temperature:   14 °C
+Battery level: 94.94 %
+Status:        ONLINE
+Warning level: NORMAL
+[exit 0]

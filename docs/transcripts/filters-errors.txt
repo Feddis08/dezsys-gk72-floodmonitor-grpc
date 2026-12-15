@@ -1,0 +1,37 @@
+$ .venv-client/bin/python client/flood_client.py --target localhost:19090 measurements ST-001 --limit 5
+ST-001 | 2026-12-15T06:38:02.142520802Z | water=261.3 cm | flow=574.9 m3/s | rain=5.4 mm/h | temp=14 C | battery=94.9% | status=ONLINE | warning=NORMAL
+ST-001 | 2026-12-15T06:38:00.142161589Z | water=261.3 cm | flow=574.9 m3/s | rain=5.4 mm/h | temp=14.1 C | battery=94.92% | status=ONLINE | warning=NORMAL
+ST-001 | 2026-12-15T06:37:58.141819817Z | water=260.8 cm | flow=573.8 m3/s | rain=5.5 mm/h | temp=14 C | battery=94.94% | status=ONLINE | warning=NORMAL
+ST-001 | 2026-12-15T06:37:56.141475609Z | water=260.4 cm | flow=572.9 m3/s | rain=4.6 mm/h | temp=14 C | battery=94.96% | status=ONLINE | warning=NORMAL
+ST-001 | 2026-12-15T06:37:54.140550656Z | water=260.3 cm | flow=572.7 m3/s | rain=3.5 mm/h | temp=13.9 C | battery=94.98% | status=ONLINE | warning=NORMAL
+[exit 0]
+$ .venv-client/bin/python client/flood_client.py --target localhost:19090 measurements ST-001 --limit 3 --warning-level NORMAL
+ST-001 | 2026-12-15T06:38:02.142520802Z | water=261.3 cm | flow=574.9 m3/s | rain=5.4 mm/h | temp=14 C | battery=94.9% | status=ONLINE | warning=NORMAL
+ST-001 | 2026-12-15T06:38:00.142161589Z | water=261.3 cm | flow=574.9 m3/s | rain=5.4 mm/h | temp=14.1 C | battery=94.92% | status=ONLINE | warning=NORMAL
+ST-001 | 2026-12-15T06:37:58.141819817Z | water=260.8 cm | flow=573.8 m3/s | rain=5.5 mm/h | temp=14 C | battery=94.94% | status=ONLINE | warning=NORMAL
+[exit 0]
+$ .venv-client/bin/python client/flood_client.py --target localhost:19090 alerts
+ST-002 | 2026-12-15T06:38:02.142520802Z | water=341.1 cm | flow=750.4 m3/s | rain=7.3 mm/h | temp=14.2 C | battery=94.9% | status=ONLINE | warning=WARNING
+ST-003 | 2026-12-15T06:38:02.142520802Z | water=370.1 cm | flow=814.2 m3/s | rain=4.5 mm/h | temp=14.1 C | battery=94.9% | status=ONLINE | warning=CRITICAL
+[exit 0]
+$ .venv-client/bin/python client/flood_client.py --target localhost:19090 alerts --warning-level WARNING
+ST-002 | 2026-12-15T06:38:02.142520802Z | water=341.1 cm | flow=750.4 m3/s | rain=7.3 mm/h | temp=14.2 C | battery=94.9% | status=ONLINE | warning=WARNING
+[exit 0]
+$ .venv-client/bin/python client/flood_client.py --target localhost:19090 station ST-999
+gRPC error during GetStation: [NOT_FOUND] Station ST-999 not found
+[exit 1]
+$ .venv-client/bin/python client/flood_client.py --target localhost:19090 latest ST-999
+gRPC error during GetLatestMeasurement: [NOT_FOUND] Station ST-999 not found
+[exit 1]
+$ .venv-client/bin/python client/flood_client.py --target localhost:19090 measurements ST-001 --limit 0
+gRPC error during ListMeasurements: [INVALID_ARGUMENT] limit must be between 1 and 1000
+[exit 1]
+$ .venv-client/bin/python client/flood_client.py --target localhost:19090 measurements ST-001 --from 2026-12-15T07:00:00Z --to 2026-12-15T06:00:00Z
+gRPC error during ListMeasurements: [INVALID_ARGUMENT] from must not be after to
+[exit 1]
+$ .venv-client/bin/python client/flood_client.py --target localhost:19090 subscribe --station ST-999 --duration 2
+gRPC error during SubscribeMeasurements: [NOT_FOUND] Station ST-999 not found
+[exit 1]
+$ .venv-client/bin/python client/flood_client.py --target localhost:19090 --deadline 0.000001 latest ST-001
+gRPC error during GetLatestMeasurement: [DEADLINE_EXCEEDED] Deadline Exceeded
+[exit 1]

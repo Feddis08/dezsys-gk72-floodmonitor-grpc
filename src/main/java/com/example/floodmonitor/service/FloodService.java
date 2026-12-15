@@ -26,10 +26,14 @@ public class FloodService {
             if (!active.equals("true") && !active.equals("false")) throw new IllegalArgumentException("Invalid isActive");
             isActive = Boolean.valueOf(active);
         }
-        final Boolean requestedActive = isActive;
+        return stations(river, isActive, warning, null);
+    }
+    public List<Station> stations(String river, Boolean isActive, WarningLevel warning, String nameContains) {
+        final String needle = nameContains == null ? null : nameContains.toLowerCase(Locale.ROOT);
         return repository.stations().stream()
             .filter(s -> river == null || s.river().equalsIgnoreCase(river))
-            .filter(s -> requestedActive == null || s.isActive() == requestedActive)
+            .filter(s -> isActive == null || s.isActive() == isActive)
+            .filter(s -> needle == null || s.name().toLowerCase(Locale.ROOT).contains(needle))
             .filter(s -> warning == null || currentWarning(s) == warning).toList();
     }
     public WarningLevel currentWarning(Station s) {

@@ -1,0 +1,5 @@
+$ .venv-client/bin/python client/flood_client.py --target localhost:19090 subscribe --station ST-003 --duration 60
+# (SIGINT nach der ersten empfangenen Messung gesendet)
+ST-003 | 2026-12-15T06:38:32.148997692Z | water=381.4 cm | flow=839.1 m3/s | rain=14.5 mm/h | temp=13.8 C | battery=94.6% | status=ONLINE | warning=CRITICAL
+Subskription durch Benutzer abgebrochen; Stream geschlossen.
+[exit 0]

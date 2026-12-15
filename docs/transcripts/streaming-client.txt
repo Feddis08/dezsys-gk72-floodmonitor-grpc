@@ -1,0 +1,11 @@
+$ .venv-client/bin/python client/flood_client.py --target localhost:19090 subscribe --station ST-001 --max-messages 3 --duration 30
+ST-001 | 2026-12-15T06:38:20.146177216Z | water=266.3 cm | flow=585.9 m3/s | rain=11.5 mm/h | temp=14 C | battery=94.72% | status=ONLINE | warning=NORMAL
+ST-001 | 2026-12-15T06:38:22.146700205Z | water=267.4 cm | flow=588.3 m3/s | rain=11.7 mm/h | temp=14.2 C | battery=94.7% | status=ONLINE | warning=NORMAL
+ST-001 | 2026-12-15T06:38:24.147536638Z | water=268.7 cm | flow=591.1 m3/s | rain=11.9 mm/h | temp=14.2 C | battery=94.68% | status=ONLINE | warning=NORMAL
+Subskription nach 3 Messung(en) vom Client beendet.
+[exit 0]
+$ .venv-client/bin/python client/flood_client.py --target localhost:19090 subscribe --warning-level WARNING --max-messages 2 --duration 30
+ST-002 | 2026-12-15T06:38:26.147884052Z | water=348.3 cm | flow=766.3 m3/s | rain=10.4 mm/h | temp=14.6 C | battery=94.66% | status=ONLINE | warning=WARNING
+ST-002 | 2026-12-15T06:38:28.148284954Z | water=349.1 cm | flow=768 m3/s | rain=10.2 mm/h | temp=14.5 C | battery=94.64% | status=ONLINE | warning=WARNING
+Subskription nach 2 Messung(en) vom Client beendet.
+[exit 0]

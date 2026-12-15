@@ -1,0 +1,141 @@
+$ /root/.local/bin/grpcurl -plaintext localhost:19090 list
+floodmonitor.v1.FloodMonitorService
+grpc.reflection.v1alpha.ServerReflection
+[exit 0]
+$ /root/.local/bin/grpcurl -plaintext localhost:19090 describe floodmonitor.v1.FloodMonitorService
+floodmonitor.v1.FloodMonitorService is a service:
+service FloodMonitorService {
+  rpc GetLatestMeasurement ( .floodmonitor.v1.GetLatestMeasurementRequest ) returns ( .floodmonitor.v1.Measurement );
+  rpc GetStation ( .floodmonitor.v1.GetStationRequest ) returns ( .floodmonitor.v1.Station );
+  rpc ListAlerts ( .floodmonitor.v1.ListAlertsRequest ) returns ( .floodmonitor.v1.ListAlertsResponse );
+  rpc ListMeasurements ( .floodmonitor.v1.ListMeasurementsRequest ) returns ( .floodmonitor.v1.ListMeasurementsResponse );
+  rpc ListStations ( .floodmonitor.v1.ListStationsRequest ) returns ( .floodmonitor.v1.ListStationsResponse );
+  rpc SubscribeMeasurements ( .floodmonitor.v1.SubscribeMeasurementsRequest ) returns ( stream .floodmonitor.v1.Measurement );
+}
+[exit 0]
+$ /root/.local/bin/grpcurl -plaintext -d {"river":"Donau","name_contains":"linz"} localhost:19090 floodmonitor.v1.FloodMonitorService/ListStations
+{
+  "stations": [
+    {
+      "id": "ST-002",
+      "name": "Linz",
+      "river": "Donau",
+      "location": {
+        "latitude": 48.31,
+        "longitude": 14.286
+      },
+      "normal_water_level": 220,
+      "warning_water_level": 320,
+      "critical_water_level": 420,
+      "is_active": true
+    }
+  ]
+}
+[exit 0]
+$ /root/.local/bin/grpcurl -plaintext -d {"station_id":"ST-001"} localhost:19090 floodmonitor.v1.FloodMonitorService/GetLatestMeasurement
+{
+  "station_id": "ST-001",
+  "timestamp": "2026-12-15T06:38:50.152500210Z",
+  "water_level": 283.6,
+  "flow_rate": 623.9,
+  "rainfall": 14.3,
+  "temperature": 14.8,
+  "battery_level": 94.42,
+  "status": "STATION_STATUS_ONLINE",
+  "warning_level": "WARNING_LEVEL_NORMAL"
+}
+[exit 0]
+$ /root/.local/bin/grpcurl -plaintext -d {"station_id":"ST-001","limit":2,"warning_level":"WARNING_LEVEL_NORMAL"} localhost:19090 floodmonitor.v1.FloodMonitorService/ListMeasurements
+{
+  "measurements": [
+    {
+      "station_id": "ST-001",
+      "timestamp": "2026-12-15T06:38:50.152500210Z",
+      "water_level": 283.6,
+      "flow_rate": 623.9,
+      "rainfall": 14.3,
+      "temperature": 14.8,
+      "battery_level": 94.42,
+      "status": "STATION_STATUS_ONLINE",
+      "warning_level": "WARNING_LEVEL_NORMAL"
+    },
+    {
+      "station_id": "ST-001",
+      "timestamp": "2026-12-15T06:38:48.152117942Z",
+      "water_level": 282.4,
+      "flow_rate": 621.3,
+      "rainfall": 14.1,
+      "temperature": 14.6,
+      "battery_level": 94.44,
+      "status": "STATION_STATUS_ONLINE",
+      "warning_level": "WARNING_LEVEL_NORMAL"
+    }
+  ]
+}
+[exit 0]
+$ /root/.local/bin/grpcurl -plaintext -d {"river":"Donau","warning_level":"WARNING_LEVEL_WARNING"} localhost:19090 floodmonitor.v1.FloodMonitorService/ListAlerts
+{
+  "alerts": [
+    {
+      "station_id": "ST-002",
+      "timestamp": "2026-12-15T06:38:50.152500210Z",
+      "water_level": 361.4,
+      "flow_rate": 795.1,
+      "rainfall": 13.6,
+      "temperature": 14.4,
+      "battery_level": 94.42,
+      "status": "STATION_STATUS_ONLINE",
+      "warning_level": "WARNING_LEVEL_WARNING"
+    }
+  ]
+}
+[exit 0]
+$ /root/.local/bin/grpcurl -plaintext -max-time 7 -d {"station_id":"ST-001"} localhost:19090 floodmonitor.v1.FloodMonitorService/SubscribeMeasurements
+{
+  "station_id": "ST-001",
+  "timestamp": "2026-12-15T06:38:54.153217846Z",
+  "water_level": 286.5,
+  "flow_rate": 630.3,
+  "rainfall": 14.8,
+  "temperature": 14.9,
+  "battery_level": 94.38,
+  "status": "STATION_STATUS_ONLINE",
+  "warning_level": "WARNING_LEVEL_NORMAL"
+}
+{
+  "station_id": "ST-001",
+  "timestamp": "2026-12-15T06:38:56.153630082Z",
+  "water_level": 287.9,
+  "flow_rate": 633.4,
+  "rainfall": 15.7,
+  "temperature": 15.1,
+  "battery_level": 94.36,
+  "status": "STATION_STATUS_ONLINE",
+  "warning_level": "WARNING_LEVEL_NORMAL"
+}
+{
+  "station_id": "ST-001",
+  "timestamp": "2026-12-15T06:38:58.153973373Z",
+  "water_level": 289,
+  "flow_rate": 635.8,
+  "rainfall": 14.8,
+  "temperature": 15,
+  "battery_level": 94.34,
+  "status": "STATION_STATUS_ONLINE",
+  "warning_level": "WARNING_LEVEL_NORMAL"
+}
+{
+  "station_id": "ST-001",
+  "timestamp": "2026-12-15T06:39:00.154300140Z",
+  "water_level": 290.7,
+  "flow_rate": 639.5,
+  "rainfall": 15.2,
+  "temperature": 15.2,
+  "battery_level": 94.32,
+  "status": "STATION_STATUS_ONLINE",
+  "warning_level": "WARNING_LEVEL_NORMAL"
+}
+ERROR:
+  Code: DeadlineExceeded
+  Message: context deadline exceeded
+[exit 68]

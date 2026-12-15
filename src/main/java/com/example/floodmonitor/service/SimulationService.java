@@ -2,7 +2,9 @@ package com.example.floodmonitor.service;
 
 import com.example.floodmonitor.model.*;
 import com.example.floodmonitor.repository.FloodRepository;
+import com.example.floodmonitor.grpc.MeasurementBroadcaster;
 import jakarta.annotation.PostConstruct;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.time.*;
 
@@ -11,10 +13,17 @@ public class SimulationService {
     private final FloodRepository repository;
     private final WarningService warnings;
     private final Clock clock;
+    private final MeasurementBroadcaster broadcaster;
     public SimulationService(FloodRepository repository, WarningService warnings, Clock clock) {
+        this(repository, warnings, clock, measurement -> { });
+    }
+    @Autowired
+    public SimulationService(FloodRepository repository, WarningService warnings, Clock clock,
+                             MeasurementBroadcaster broadcaster) {
         this.repository = repository;
         this.warnings = warnings;
         this.clock = clock;
+        this.broadcaster = broadcaster;
     }
     private final java.util.Random random = new java.util.Random();
 
@@ -37,7 +46,9 @@ public class SimulationService {
                 : battery < 10 ? StationStatus.MAINTENANCE : StationStatus.ONLINE;
             Measurement next = new Measurement(station.id(), now, water, round(water * 2.2),
                 round(rain), temperature, Math.round(battery * 100.0) / 100.0, status, WarningLevel.UNKNOWN);
-            repository.save(next.withWarning(warnings.classify(station, next, true)));
+            Measurement saved = next.withWarning(warnings.classify(station, next, true));
+            repository.save(saved);
+            broadcaster.publish(saved);
         }
     }
     private double clamp(double value, double min, double max) { return Math.max(min, Math.min(max, value)); }

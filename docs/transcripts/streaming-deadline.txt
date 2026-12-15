@@ -1,0 +1,3 @@
+ST-002 | 2026-12-15T06:38:14.144990913Z | water=343.9 cm | flow=756.6 m3/s | rain=9 mm/h | temp=14.5 C | battery=94.78% | status=ONLINE | warning=WARNING
+Subskriptions-Deadline nach 3s erreicht (DEADLINE_EXCEEDED); Stream sauber beendet.
+[exit 0]

@@ -1,0 +1,18 @@
+FloodMonitor gRPC shell (localhost:19090). Befehle: stations, station <id>, latest <id>, measurements <id> [--limit N], alerts, subscribe ...; 'quit' beendet.
+flood> ID | Name | River | Location | Thresholds | Active
+ST-001 | Wien Reichsbrücke | river=Donau | lat=48.228 lon=16.413 | normal=250 cm warning=350 cm critical=450 cm | active=true
+ST-002 | Linz | river=Donau | lat=48.310 lon=14.286 | normal=220 cm warning=320 cm critical=420 cm | active=true
+ST-003 | Salzburg | river=Salzach | lat=47.802 lon=13.044 | normal=150 cm warning=250 cm critical=350 cm | active=true
+flood> Station:       ST-001
+Timestamp:     2026-12-15T06:38:32.148997692Z
+Water level:   272.7 cm
+Discharge:     599.9 m3/s
+Precipitation: 12.8 mm/h
+Temperature:   14.2 °C
+Battery level: 94.6 %
+Status:        ONLINE
+Warning level: NORMAL
+flood> ST-002 | 2026-12-15T06:38:32.148997692Z | water=351.2 cm | flow=772.6 m3/s | rain=12.2 mm/h | temp=14.6 C | battery=94.6% | status=ONLINE | warning=WARNING
+ST-003 | 2026-12-15T06:38:32.148997692Z | water=381.4 cm | flow=839.1 m3/s | rain=14.5 mm/h | temp=13.8 C | battery=94.6% | status=ONLINE | warning=CRITICAL
+flood> Kanal geschlossen.
+[exit 0]
