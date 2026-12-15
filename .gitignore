@@ -8,6 +8,7 @@ build/
 *.log
 node_modules/
 .venv-client/
+bin/
 client/generated/__pycache__/
 __pycache__/
 *.pyc
